@@ -1,0 +1,37 @@
+services:
+  producer:
+    build:
+      context: ./producer
+    image: cyclone-python-producer:local
+    container_name: cyclone-python-producer
+    hostname: producer
+    environment:
+      CYCLONEDDS_URI: file:///cyclonedds.xml
+      PYTHONUNBUFFERED: "1"
+    volumes:
+      - ./cyclonedds.xml:/cyclonedds.xml:ro
+    networks:
+      - ddsnet
+
+  ros2:
+    build:
+      context: .
+      dockerfile: ros2/Dockerfile
+    image: ros2-temperature-observer:local
+    container_name: ros2-temperature-observer
+    hostname: ros2
+    environment:
+      ROS_DOMAIN_ID: "42"
+      RMW_IMPLEMENTATION: rmw_cyclonedds_cpp
+      CYCLONEDDS_URI: file:///cyclonedds.xml
+      PYTHONUNBUFFERED: "1"
+    volumes:
+      - ./cyclonedds.xml:/cyclonedds.xml:ro
+    depends_on:
+      - producer
+    networks:
+      - ddsnet
+
+networks:
+  ddsnet:
+    driver: bridge
