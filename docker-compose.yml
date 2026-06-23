@@ -32,6 +32,28 @@ services:
     networks:
       - ddsnet
 
+  monitor:
+    build:
+      context: .
+      dockerfile: monitor/Dockerfile
+    image: ros2-temperature-monitor:local
+    container_name: ros2-temperature-monitor
+    hostname: monitor
+    environment:
+      ROS_DOMAIN_ID: "42"
+      RMW_IMPLEMENTATION: rmw_cyclonedds_cpp
+      CYCLONEDDS_URI: file:///cyclonedds.xml
+      PYTHONUNBUFFERED: "1"
+      TEMP_WARN_LIMIT: "28.0"
+      TEMP_ALARM_LIMIT: "32.0"
+    volumes:
+      - ./cyclonedds.xml:/cyclonedds.xml:ro
+    depends_on:
+      - producer
+      - ros2
+    networks:
+      - ddsnet
+
 networks:
   ddsnet:
     driver: bridge

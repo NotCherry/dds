@@ -11,6 +11,7 @@
       <Peers>
         <Peer Address="producer"/>
         <Peer Address="ros2"/>
+        <Peer Address="monitor"/>
       </Peers>
     </Discovery>
   </Domain>
