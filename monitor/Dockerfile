@@ -12,7 +12,11 @@ WORKDIR /ws
 
 COPY interfaces /ws/src/dds_demo_msgs
 
-RUN bash -lc "source /opt/ros/humble/setup.bash && colcon build --packages-select dds_demo_msgs"
+COPY unitree/unitree_api /ws/src/unitree_api
+COPY unitree/unitree_go  /ws/src/unitree_go
+COPY unitree/unitree_hg  /ws/src/unitree_hg
+
+RUN bash -lc "source /opt/ros/humble/setup.bash && colcon build"
 
 COPY monitor/temperature_monitor.py /app/temperature_monitor.py
 
